@@ -1,7 +1,7 @@
 {
   "name": "Indo Japan House",
   "address": "J-1/12, Block EP, Sector 5, Salt Lake, Kolkata 700091",
-  "occupancy": "fully-leased",
+  "occupancy": "partially-leased",
   "floors": [
     {
       "label": "Ground Floor",
@@ -21,7 +21,40 @@
       "label": "1st Floor",
       "units": [
         {"id": "1a", "name": "1 A", "area": "3,000 sq ft", "fitout": "furnished", "status": "leased"},
-        {"id": "1b", "name": "1 B", "area": "2,000 sq ft", "fitout": "furnished", "status": "leased"}
+        {"id": "1b", "name": "1 B", "area": "2,000 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "1c", "name": "1 C", "area": "2,350 sq ft", "fitout": "furnished", "status": "leased"}
+      ]
+    },
+    {
+      "label": "2nd Floor",
+      "units": [
+        {"id": "2a", "name": "2 A", "area": "2,150 sq ft", "fitout": "bare-shell", "status": "available"},
+        {"id": "2b", "name": "2 B", "area": "1,100 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "2c", "name": "2 C", "area": "2,100 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "2d", "name": "2 D", "area": "2,300 sq ft", "fitout": "furnished", "status": "leased"}
+      ]
+    },
+    {
+      "label": "3rd Floor",
+      "units": [
+        {"id": "3a", "name": "3 A", "area": "1,800 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "3b", "name": "3 B", "area": "1,300 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "3c", "name": "3 C", "area": "4,300 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "3d", "name": "3 D", "area": "130 sq ft", "fitout": "furnished", "status": "leased"}
+      ]
+    },
+    {
+      "label": "4th Floor",
+      "units": [
+        {"id": "4a", "name": "4 A", "area": "3,100 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "4b", "name": "4 B", "area": "4,300 sq ft", "fitout": "furnished", "status": "leased"}
+      ]
+    },
+    {
+      "label": "5th Floor",
+      "units": [
+        {"id": "5a", "name": "5 A", "area": "1,500 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "5b", "name": "5 B", "area": "1,100 sq ft", "fitout": "furnished", "status": "leased"}
       ]
     }
   ]

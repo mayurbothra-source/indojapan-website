@@ -8,5 +8,7 @@
   {"id": "t7", "name": "Indian Bank", "industry": "Banking", "property": "A", "logoUrl": ""},
   {"id": "t8", "name": "Rebel Foods", "industry": "Food & Beverage", "property": "A", "logoUrl": ""},
   {"id": "t9", "name": "Union Bank of India", "industry": "Banking", "property": "A", "logoUrl": ""},
-  {"id": "t10", "name": "Dyasis India Pvt Ltd", "industry": "Technology", "property": "A", "logoUrl": ""}
+  {"id": "t10", "name": "Dyasis India Pvt Ltd", "industry": "Technology", "property": "A", "logoUrl": ""},
+  {"id": "t11", "name": "Allcargo Logistics Ltd", "industry": "Logistics", "property": "A", "logoUrl": ""},
+  {"id": "t12", "name": "Indo Japan Semiconductor", "industry": "Manufacturing", "property": "A", "logoUrl": ""}
 ]
