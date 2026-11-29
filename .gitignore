@@ -1,0 +1,25 @@
+# Credentials — never commit
+config.php
+
+# Uploaded assets (managed on server, not in repo)
+assets/datasheets/*
+assets/property/a/*
+assets/property/b/*
+assets/tenants/*
+assets/customers/*
+assets/units/*
+!assets/**/.gitkeep
+
+# Data files (managed on server)
+data/*.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Node
+node_modules/

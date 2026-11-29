@@ -1,0 +1,47 @@
+# ══════════════════════════════════════════════
+# Indo Japan — HostGator Live Config
+# ══════════════════════════════════════════════
+
+# Force HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Block direct access to config file
+<FilesMatch "^(config\.php)$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+
+# Block direct browser access to /data/ folder
+<IfModule mod_rewrite.c>
+  RewriteRule ^data/ - [F,L]
+</IfModule>
+
+# Allow upload.php only — block all other PHP
+<FilesMatch "\.php$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+<Files "upload.php">
+  Order deny,allow
+  Allow from all
+</Files>
+
+# Prevent directory listing
+Options -Indexes
+
+# Cache static assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg  "access plus 30 days"
+  ExpiresByType image/png   "access plus 30 days"
+  ExpiresByType image/webp  "access plus 30 days"
+  ExpiresByType application/pdf "access plus 7 days"
+  ExpiresByType text/html   "access plus 1 hour"
+</IfModule>
+
+# Gzip compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript
+</IfModule>

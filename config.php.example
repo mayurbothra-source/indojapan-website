@@ -1,0 +1,25 @@
+<?php
+// Indo Japan Horologicals (P) Ltd.
+// Configuration File
+// COPY this to config.php and fill in your credentials
+// DO NOT commit config.php to version control
+
+define('ADMIN_USER', 'CHANGE_ME');
+define('ADMIN_PASS', 'CHANGE_ME');
+
+// Live domain
+define('BASE_URL', 'https://www.indojapan.in');
+
+// Paths (do not change)
+define('DATA_DIR',       __DIR__ . '/data/');
+define('ASSETS_DS',      __DIR__ . '/assets/datasheets/');
+define('ASSETS_PROP_A',  __DIR__ . '/assets/property/a/');
+define('ASSETS_PROP_B',  __DIR__ . '/assets/property/b/');
+define('ASSETS_TENANTS', __DIR__ . '/assets/tenants/');
+
+// Max upload sizes
+define('MAX_PDF_MB',   20);
+define('MAX_IMG_MB',   8);
+
+// Session lifetime — 4 hours
+define('SESSION_TTL',  14400);
