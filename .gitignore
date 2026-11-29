@@ -1,0 +1,17 @@
+# Credentials — never commit
+config.php
+upload.php
+
+# Uploaded assets (add files here as needed)
+!assets/**/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Node
+node_modules/
