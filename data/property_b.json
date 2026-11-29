@@ -1,1 +1,14 @@
-{"name":"Indo Japan Silicon","address":"SV-5/1, AA III E, Bengal Silicon Valley Project, Kolkata 700161","occupancy":"fully-vacant","floors":[]}
+{
+  "name": "Indo Japan Silicon",
+  "address": "SV-5/1, AA III E, Bengal Silicon Valley Project, Kolkata 700161",
+  "occupancy": "partially-leased",
+  "floors": [
+    {
+      "label": "Unit Layout",
+      "units": [
+        {"id": "b1", "name": "Unit 1", "area": "4,500 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "b2", "name": "Unit 2", "area": "—", "fitout": "bare-shell", "status": "available"}
+      ]
+    }
+  ]
+}
