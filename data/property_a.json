@@ -1,1 +1,28 @@
-{"name":"Indo Japan House","address":"J-1/12, Block EP, Sector 5, Salt Lake, Kolkata 700091","occupancy":"fully-leased","floors":[]}
+{
+  "name": "Indo Japan House",
+  "address": "J-1/12, Block EP, Sector 5, Salt Lake, Kolkata 700091",
+  "occupancy": "fully-leased",
+  "floors": [
+    {
+      "label": "Ground Floor",
+      "units": [
+        {"id": "ga", "name": "G A", "area": "48 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "gb", "name": "G B", "area": "150 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "gc", "name": "G C", "area": "55 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "gd", "name": "G D", "area": "60 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "ge", "name": "G E", "area": "150 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "gf", "name": "G F", "area": "500 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "gg", "name": "G G", "area": "400 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "gh", "name": "G H", "area": "1,800 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "gi", "name": "G I", "area": "2,200 sq ft", "fitout": "furnished", "status": "leased"}
+      ]
+    },
+    {
+      "label": "1st Floor",
+      "units": [
+        {"id": "1a", "name": "1 A", "area": "3,000 sq ft", "fitout": "furnished", "status": "leased"},
+        {"id": "1b", "name": "1 B", "area": "2,000 sq ft", "fitout": "furnished", "status": "leased"}
+      ]
+    }
+  ]
+}

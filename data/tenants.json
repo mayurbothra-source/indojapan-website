@@ -1,1 +1,12 @@
-[]
+[
+  {"id": "t1", "name": "Lulu Forex", "industry": "Financial Services", "property": "A", "logoUrl": ""},
+  {"id": "t2", "name": "Union Bank ATM", "industry": "Banking", "property": "A", "logoUrl": ""},
+  {"id": "t3", "name": "New Courier", "industry": "Logistics", "property": "A", "logoUrl": ""},
+  {"id": "t4", "name": "Indian Bank ATM", "industry": "Banking", "property": "A", "logoUrl": ""},
+  {"id": "t5", "name": "IdlyGo Express", "industry": "Food & Beverage", "property": "A", "logoUrl": ""},
+  {"id": "t6", "name": "Modge", "industry": "Retail", "property": "A", "logoUrl": ""},
+  {"id": "t7", "name": "Indian Bank", "industry": "Banking", "property": "A", "logoUrl": ""},
+  {"id": "t8", "name": "Rebel Foods", "industry": "Food & Beverage", "property": "A", "logoUrl": ""},
+  {"id": "t9", "name": "Union Bank of India", "industry": "Banking", "property": "A", "logoUrl": ""},
+  {"id": "t10", "name": "Dyasis India Pvt Ltd", "industry": "Technology", "property": "A", "logoUrl": ""}
+]
