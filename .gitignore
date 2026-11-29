@@ -1,17 +1,9 @@
 # Credentials — never commit
 config.php
+upload.php
 
-# Uploaded assets (managed on server, not in repo)
-assets/datasheets/*
-assets/property/a/*
-assets/property/b/*
-assets/tenants/*
-assets/customers/*
-assets/units/*
+# Uploaded assets (add files here as needed)
 !assets/**/.gitkeep
-
-# Data files (managed on server)
-data/*.json
 
 # OS files
 .DS_Store

@@ -1054,7 +1054,6 @@
     <li><a onclick="showPage('about')" id="nav-about">About</a></li>
     <div class="nav-divider"></div>
     <li><a onclick="showPage('contact')" class="nav-cta">Contact Us</a></li>
-    <li><a onclick="showAdminLogin()" style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-400);padding:6px 0;">Admin</a></li>
   </ul>
   <button class="mobile-nav-btn" onclick="toggleMobileNav()">☰</button>
 </nav>
@@ -2136,7 +2135,7 @@
 <!-- ══════════════════════════════
      JAVASCRIPT
 ══════════════════════════════ -->
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><!-- ══════════════════════════════
+<!-- ══════════════════════════════
      DATASHEETS PAGE
 ══════════════════════════════ -->
 <div class="page" id="page-datasheets">
@@ -2293,11 +2292,9 @@
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   // ══════════════════════════════════════════════
-  // Indo Japan — Frontend JS
-  // Backend: upload.php on HostGator
+  // Indo Japan — Frontend JS (Static / GitHub Pages)
   // ══════════════════════════════════════════════
 
-  var API = 'upload.php';
   var adminLoggedIn = false;
 
   // ── Helpers ──
@@ -2309,15 +2306,10 @@
   function setText(id,v){ var e=el(id); if(e) e.textContent=v; }
   function setHTML(id,v){ var e=el(id); if(e) e.innerHTML=v; }
 
-  function api(formData) {
-    return fetch(API, { method:'POST', body:formData, credentials:'same-origin' })
+  function fetchJSON(path) {
+    return fetch(path)
       .then(function(r){ return r.json(); })
-      .catch(function(){ return { ok:false, error:'Network error' }; });
-  }
-  function fd(obj) {
-    var f = new FormData();
-    for(var k in obj) f.append(k, obj[k]);
-    return f;
+      .catch(function(){ return null; });
   }
 
   // ── Page Navigation ──
@@ -2473,9 +2465,9 @@
   var allSheets    = [];
 
   function loadDatasheets() {
-    api(fd({action:'get_datasheets'})).then(function(r){
-      if(r.ok) { allSheets = r.datasheets||[]; renderDatasheets(); }
-      else { setHTML('ds-results-count','Error loading datasheets'); }
+    fetchJSON('data/datasheets.json').then(function(data){
+      allSheets = data || [];
+      renderDatasheets();
     });
   }
 
@@ -2803,48 +2795,28 @@
   var STATUS_COLORS = { 'leased':'color:var(--rental-accent)', 'available':'color:var(--led-accent)', 'upcoming':'color:var(--gray-400)' };
 
   function loadRentalPage(){
-    // Load both properties and their images in parallel
+    var PROP_DEFAULTS = {
+      a: {name:'Indo Japan House',    address:'J-1/12, Block EP, Sector 5, Salt Lake, Kolkata 700091',                    occupancy:'fully-leased', floors:[]},
+      b: {name:'Indo Japan Silicon',  address:'SV-5/1, AA III E, Bengal Silicon Valley Project, Kolkata 700161',    occupancy:'fully-vacant', floors:[]}
+    };
     Promise.all([
-      api(fd({action:'get_property', prop:'a'})),
-      api(fd({action:'get_property', prop:'b'})),
-      api(fd({action:'get_property_images', prop:'a'})),
-      api(fd({action:'get_property_images', prop:'b'})),
-      api(fd({action:'get_tenants'}))
+      fetchJSON('data/property_a.json'),
+      fetchJSON('data/property_b.json'),
+      fetchJSON('data/property_images_a.json'),
+      fetchJSON('data/property_images_b.json'),
+      fetchJSON('data/tenants.json')
     ]).then(function(results){
-      // Use defaults if API fails (e.g. missing JSON file on fresh install)
-      var PROP_DEFAULTS = {
-        a: {name:'Indo Japan House',    address:'J-1/12, Block EP, Sector 5, Salt Lake, Kolkata 700091',                    occupancy:'fully-leased', floors:[]},
-        b: {name:'Indo Japan Silicon',  address:'SV-5/1, AA III E, Bengal Silicon Valley Project, Kolkata 700161',    occupancy:'fully-vacant', floors:[]}
-      };
-      propData.a = (results[0].ok && results[0].property && Object.keys(results[0].property).length) ? results[0].property : PROP_DEFAULTS.a;
-      propData.b = (results[1].ok && results[1].property && Object.keys(results[1].property).length) ? results[1].property : PROP_DEFAULTS.b;
-      propImgs.a = results[2].ok ? (results[2].images||[]) : [];
-      propImgs.b = results[3].ok ? (results[3].images||[]) : [];
-      // Load all unit images
-      var allUnits = [];
-      ['a','b'].forEach(function(p){
-        var d = p==='a' ? (results[0].ok?results[0].property:{}) : (results[1].ok?results[1].property:{});
-        (d.floors||[]).forEach(function(fl){ (fl.units||[]).forEach(function(u){ allUnits.push({id:u.id,prop:p}); }); });
-      });
-      if(allUnits.length){
-        Promise.all(allUnits.map(function(u){
-          return api(fd({action:'get_unit_images',unit_id:u.id}))
-            .then(function(r){ if(r.ok) unitImgs[u.id]=r.images||[]; });
-        }));
-      }
+      propData.a = (results[0] && Object.keys(results[0]).length) ? results[0] : PROP_DEFAULTS.a;
+      propData.b = (results[1] && Object.keys(results[1]).length) ? results[1] : PROP_DEFAULTS.b;
+      propImgs.a = results[2] || [];
+      propImgs.b = results[3] || [];
 
       renderPropMeta('a'); renderPropMeta('b');
       renderOccupancyBadge('a'); renderOccupancyBadge('b');
       renderFloorTable('a'); renderFloorTable('b');
       renderPropertyGallery('a'); renderPropertyGallery('b');
 
-      renderTenants(results[4].ok ? (results[4].tenants||[]) : []);
-
-      // Always render admin panels — visibility controlled by showAdminPanels()
-      renderPropAdmin('a'); renderPropAdmin('b');
-      renderTenantAdmin();
-      // Show or hide based on current login state
-      showAdminPanels(adminLoggedIn);
+      renderTenants(results[4] || []);
     });
   }
 
@@ -3203,8 +3175,8 @@
   var customerLogoFile = null;
 
   function loadCustomers() {
-    api(fd({action:'get_customers'})).then(function(r){
-      allCustomers = r.ok ? (r.customers||[]) : [];
+    fetchJSON('data/customers.json').then(function(data){
+      allCustomers = data || [];
       renderCustomers();
     });
   }
@@ -3318,7 +3290,6 @@
   document.querySelectorAll('.ij-logo').forEach(function(img){ img.src = IJ_LOGO; });
 
   window.addEventListener('load', function(){
-    checkSession();
     loadCustomers();
   });
 </script>
